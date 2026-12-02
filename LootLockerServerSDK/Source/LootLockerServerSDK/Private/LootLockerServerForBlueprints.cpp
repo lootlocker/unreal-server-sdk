@@ -26,6 +26,41 @@ FString ULootLockerServerForBlueprints::MaintainSession(const FLootLockerServerM
     }));
 }
 
+FString ULootLockerServerForBlueprints::PublisherAccountLogin(const FLootLockerServerPublisherAccountLoginRequest& Request, const FLootLockerServerPublisherAccountSessionResponseBP& OnCompletedRequest)
+{
+    return ULootLockerServerForCpp::PublisherAccountLogin(Request, FLootLockerServerPublisherAccountSessionResponseDelegate::CreateLambda([OnCompletedRequest](const FLootLockerServerPublisherAccountSessionResponse& Response) {
+        OnCompletedRequest.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerServerForBlueprints::PublisherAccountExchangeSession(const FLootLockerServerPublisherAccountExchangeSessionRequest& Request, const FLootLockerServerPublisherAccountExchangeSessionResponseBP& OnCompletedRequest)
+{
+    return ULootLockerServerForCpp::PublisherAccountExchangeSession(Request, FLootLockerServerPublisherAccountExchangeSessionResponseDelegate::CreateLambda([OnCompletedRequest](const FLootLockerServerPublisherAccountExchangeSessionResponse& Response) {
+        OnCompletedRequest.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerServerForBlueprints::PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerServerResponseCallbackBP& OnCompletedRequest)
+{
+    return ULootLockerServerForCpp::PublisherAccountRevokeSession(PublisherToken, FLootLockerServerResponseCallback::CreateLambda([OnCompletedRequest](const FLootLockerServerResponse& Response) {
+        OnCompletedRequest.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerServerForBlueprints::PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerServerPublisherAccountListSessionsResponseBP& OnCompletedRequest)
+{
+    return ULootLockerServerForCpp::PublisherAccountListSessions(PublisherToken, FLootLockerServerPublisherAccountListSessionsResponseDelegate::CreateLambda([OnCompletedRequest](const FLootLockerServerPublisherAccountListSessionsResponse& Response) {
+        OnCompletedRequest.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerServerForBlueprints::PublisherAccountCompleteLease(const FLootLockerServerPublisherAccountCompleteLeaseRequest& Request, const FLootLockerServerPublisherAccountCompleteLeaseResponseBP& OnCompletedRequest)
+{
+    return ULootLockerServerForCpp::PublisherAccountCompleteLease(Request, FLootLockerServerPublisherAccountCompleteLeaseResponseDelegate::CreateLambda([OnCompletedRequest](const FLootLockerServerPublisherAccountCompleteLeaseResponse& Response) {
+        OnCompletedRequest.ExecuteIfBound(Response);
+    }));
+}
+
 FString ULootLockerServerForBlueprints::GameApiTokenExchange(const FString& GameApiSessionToken, const FLootLockerServerTokenExchangeResponseBP& OnCompletedRequest)
 {
     return ULootLockerServerForCpp::GameApiTokenExchange(GameApiSessionToken, FLootLockerServerTokenExchangeResponseDelegate::CreateLambda([OnCompletedRequest](FLootLockerServerTokenExchangeResponse Response) {

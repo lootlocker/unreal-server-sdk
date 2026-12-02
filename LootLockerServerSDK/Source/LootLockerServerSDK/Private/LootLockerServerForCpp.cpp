@@ -19,6 +19,31 @@ FString ULootLockerServerForCpp::MaintainSession(const FLootLockerServerMaintain
     return ULootLockerServerAuthRequest::MaintainSession(OnCompleteRequest);
 }
 
+FString ULootLockerServerForCpp::PublisherAccountLogin(const FLootLockerServerPublisherAccountLoginRequest& Request, const FLootLockerServerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerServerPublisherAccountRequest::PublisherAccountLogin(Request, OnCompletedRequest);
+}
+
+FString ULootLockerServerForCpp::PublisherAccountExchangeSession(const FLootLockerServerPublisherAccountExchangeSessionRequest& Request, const FLootLockerServerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerServerPublisherAccountRequest::PublisherAccountExchangeSession(Request, OnCompletedRequest);
+}
+
+FString ULootLockerServerForCpp::PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerServerResponseCallback& OnCompletedRequest)
+{
+    return ULootLockerServerPublisherAccountRequest::PublisherAccountRevokeSession(PublisherToken, OnCompletedRequest);
+}
+
+FString ULootLockerServerForCpp::PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerServerPublisherAccountListSessionsResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerServerPublisherAccountRequest::PublisherAccountListSessions(PublisherToken, OnCompletedRequest);
+}
+
+FString ULootLockerServerForCpp::PublisherAccountCompleteLease(const FLootLockerServerPublisherAccountCompleteLeaseRequest& Request, const FLootLockerServerPublisherAccountCompleteLeaseResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerServerPublisherAccountRequest::PublisherAccountCompleteLease(Request, OnCompletedRequest);
+}
+
 FString ULootLockerServerForCpp::GameApiTokenExchange(const FString& GameApiSessionToken, const FLootLockerServerTokenExchangeResponseDelegate& OnCompletedRequest)
 {
     return ULootLockerServerOAuthRequest::GameApiTokenExchange(GameApiSessionToken, OnCompletedRequest);

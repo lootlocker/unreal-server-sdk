@@ -77,6 +77,13 @@ public:
     static FLootLockerServerEndPoint StartSession;
     static FLootLockerServerEndPoint MaintainingSession;
 
+    // Publisher Account
+    static FLootLockerServerEndPoint PublisherAccountLogin;
+    static FLootLockerServerEndPoint PublisherAccountExchangeSession;
+    static FLootLockerServerEndPoint PublisherAccountRevokeSession;
+    static FLootLockerServerEndPoint PublisherAccountListSessions;
+    static FLootLockerServerEndPoint PublisherAccountCompleteLease;
+
     // Leaderboards
     static FLootLockerServerEndPoint ListLeaderboards;
     static FLootLockerServerEndPoint GetLeaderboard;
@@ -246,5 +253,7 @@ private:
     static FString GameBaseUrl;
     static FString ServerApiUrlSuffix;
     static FString ClientApiUrlSuffix;
+    // The publisher-account surface is served from the domain root, not under /server or /client.
+    static FString PublisherAccountUrlSuffix;
     static FLootLockerServerEndPoint InitEndpoint(const FString& Endpoint, ELootLockerServerHTTPMethod Method, const FString& BaseUrlSuffix = ServerApiUrlSuffix);
 };

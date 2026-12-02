@@ -9,10 +9,20 @@ FString ULootLockerServerEndpoints::GameBaseUrl = "https://{domainKey}api.lootlo
 #endif
 FString ULootLockerServerEndpoints::ServerApiUrlSuffix = "server/";
 FString ULootLockerServerEndpoints::ClientApiUrlSuffix = "client/";
+// The publisher-account surface is served from the domain root, not under /server or /client.
+FString ULootLockerServerEndpoints::PublisherAccountUrlSuffix = "";
 
 //Auth
 FLootLockerServerEndPoint ULootLockerServerEndpoints::StartSession = InitEndpoint("session", ELootLockerServerHTTPMethod::LL_POST);
 FLootLockerServerEndPoint ULootLockerServerEndpoints::MaintainingSession = InitEndpoint("ping", ELootLockerServerHTTPMethod::LL_GET);
+
+// Publisher Account
+// The publisher-account surface is served from the domain root, not under /server or /client.
+FLootLockerServerEndPoint ULootLockerServerEndpoints::PublisherAccountLogin = InitEndpoint("publisher-account/v1/login", ELootLockerServerHTTPMethod::LL_POST, PublisherAccountUrlSuffix);
+FLootLockerServerEndPoint ULootLockerServerEndpoints::PublisherAccountExchangeSession = InitEndpoint("publisher-account/v1/session/exchange", ELootLockerServerHTTPMethod::LL_POST, PublisherAccountUrlSuffix);
+FLootLockerServerEndPoint ULootLockerServerEndpoints::PublisherAccountRevokeSession = InitEndpoint("publisher-account/v1/session/revoke", ELootLockerServerHTTPMethod::LL_POST, PublisherAccountUrlSuffix);
+FLootLockerServerEndPoint ULootLockerServerEndpoints::PublisherAccountListSessions = InitEndpoint("publisher-account/v1/session/list", ELootLockerServerHTTPMethod::LL_POST, PublisherAccountUrlSuffix);
+FLootLockerServerEndPoint ULootLockerServerEndpoints::PublisherAccountCompleteLease = InitEndpoint("publisher-account/v1/session/lease", ELootLockerServerHTTPMethod::LL_POST, PublisherAccountUrlSuffix);
 
 //Leaderboards
 FLootLockerServerEndPoint ULootLockerServerEndpoints::ListLeaderboards = InitEndpoint("leaderboards", ELootLockerServerHTTPMethod::LL_GET);

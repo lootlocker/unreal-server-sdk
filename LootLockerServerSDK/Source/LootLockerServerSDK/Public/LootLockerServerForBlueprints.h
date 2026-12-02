@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "ServerAPI/LootLockerServerAssetRequest.h"
 #include "ServerAPI/LootLockerServerAuthRequest.h"
+#include "ServerAPI/LootLockerServerPublisherAccountRequest.h"
 #include "ServerAPI/LootLockerServerBalanceRequest.h"
 #include "ServerAPI/LootLockerServerCatalogRequest.h"
 #include "ServerAPI/LootLockerServerCharacterProgressionRequest.h"
@@ -53,6 +54,18 @@ DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerServerAuthResponseBP, FLootLockerSe
  Blueprint response delegate for maintain session responses
  */
 DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerServerMaintainSessionResponseBP, FLootLockerServerMaintainSessionResponse, Response);
+
+//==================================================
+// Publisher Account Response Delegates
+//==================================================
+/** Blueprint response delegate for a publisher session */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerServerPublisherAccountSessionResponseBP, FLootLockerServerPublisherAccountSessionResponse, Response);
+/** Blueprint response delegate for a publisher-account game session exchange */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerServerPublisherAccountExchangeSessionResponseBP, FLootLockerServerPublisherAccountExchangeSessionResponse, Response);
+/** Blueprint response delegate for listing a caller's publisher sessions */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerServerPublisherAccountListSessionsResponseBP, FLootLockerServerPublisherAccountListSessionsResponse, Response);
+/** Blueprint response delegate for completing a remote-login lease */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerServerPublisherAccountCompleteLeaseResponseBP, FLootLockerServerPublisherAccountCompleteLeaseResponse, Response);
 
 //==================================================
 // Asset Response Delegates
@@ -578,6 +591,60 @@ public:
      */
     UFUNCTION(BlueprintCallable, Category = "LootLockerServer Methods | Authentication")
     static UPARAM(DisplayName = "RequestId") FString MaintainSession(const FLootLockerServerMaintainSessionResponseBP& OnCompletedRequest);
+
+    //==================================================
+    // Publisher Account
+    //==================================================
+
+    /**
+     Log in to a publisher account and receive a publisher session
+
+    @param Request The credential and the game it is scoped to
+    @param OnCompletedRequest Delegate for handling the server response
+    @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLockerServer Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountLogin(const FLootLockerServerPublisherAccountLoginRequest& Request, const FLootLockerServerPublisherAccountSessionResponseBP& OnCompletedRequest);
+
+    /**
+     Exchange a publisher session for a game session
+
+    @param Request The game to open a session in and the publisher session token
+    @param OnCompletedRequest Delegate for handling the server response
+    @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLockerServer Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountExchangeSession(const FLootLockerServerPublisherAccountExchangeSessionRequest& Request, const FLootLockerServerPublisherAccountExchangeSessionResponseBP& OnCompletedRequest);
+
+    /**
+     Revoke a publisher session and every game session it minted
+
+    @param PublisherToken The publisher session token from login
+    @param OnCompletedRequest Delegate for handling the server response
+    @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLockerServer Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerServerResponseCallbackBP& OnCompletedRequest);
+
+    /**
+     List the caller's live publisher sessions
+
+    @param PublisherToken The publisher session token from login
+    @param OnCompletedRequest Delegate for handling the server response
+    @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLockerServer Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerServerPublisherAccountListSessionsResponseBP& OnCompletedRequest);
+
+    /**
+     Complete a remote-login lease with a signed-in publisher session
+
+    @param Request The lease code and the publisher session token
+    @param OnCompletedRequest Delegate for handling the server response
+    @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLockerServer Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountCompleteLease(const FLootLockerServerPublisherAccountCompleteLeaseRequest& Request, const FLootLockerServerPublisherAccountCompleteLeaseResponseBP& OnCompletedRequest);
 
     //==================================================
     // Token Exchange

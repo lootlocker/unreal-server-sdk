@@ -6,6 +6,7 @@
 #include "JsonObjectConverter.h"
 #include "ServerAPI/LootLockerServerAssetRequest.h"
 #include "ServerAPI/LootLockerServerAuthRequest.h"
+#include "ServerAPI/LootLockerServerPublisherAccountRequest.h"
 #include "ServerAPI/LootLockerServerBalanceRequest.h"
 #include "ServerAPI/LootLockerServerCatalogRequest.h"
 #include "ServerAPI/LootLockerServerCharacterProgressionRequest.h"
@@ -56,6 +57,59 @@ public:
      * @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
      */
     static FString MaintainSession(const FLootLockerServerMaintainSessionResponseDelegate& OnCompletedRequest);
+
+    /// @}
+
+    //==================================================
+    /// @addtogroup PublisherAccount
+    /// @{
+
+    /**
+     * Log in to a publisher account and receive a publisher session.
+     *
+     * The publisher session is not a game session. Use PublisherAccountExchangeSession to turn it into one.
+     *
+     * @param Request The credential and the game it is scoped to
+     * @param OnCompletedRequest Delegate for handling the server response
+     * @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountLogin(const FLootLockerServerPublisherAccountLoginRequest& Request, const FLootLockerServerPublisherAccountSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     * Exchange a publisher session for a game session.
+     *
+     * @param Request The game to open a session in and the publisher session token
+     * @param OnCompletedRequest Delegate for handling the server response
+     * @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountExchangeSession(const FLootLockerServerPublisherAccountExchangeSessionRequest& Request, const FLootLockerServerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     * Revoke a publisher session and every game session it minted.
+     *
+     * @param PublisherToken The publisher session token from login
+     * @param OnCompletedRequest Delegate for handling the server response
+     * @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerServerResponseCallback& OnCompletedRequest);
+
+    /**
+     * List the caller's live publisher sessions, each with the game sessions it minted.
+     *
+     * @param PublisherToken The publisher session token from login
+     * @param OnCompletedRequest Delegate for handling the server response
+     * @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerServerPublisherAccountListSessionsResponseDelegate& OnCompletedRequest);
+
+    /**
+     * Complete a remote-login lease with a signed-in publisher session.
+     *
+     * @param Request The lease code and the publisher session token
+     * @param OnCompletedRequest Delegate for handling the server response
+     * @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountCompleteLease(const FLootLockerServerPublisherAccountCompleteLeaseRequest& Request, const FLootLockerServerPublisherAccountCompleteLeaseResponseDelegate& OnCompletedRequest);
 
     /// @}
 
