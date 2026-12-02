@@ -12,6 +12,19 @@ namespace
     // optional fields must be omitted rather than sent as their zero value. The bodies are therefore
     // serialized by hand.
 
+    FString ScopeKindToWire(const ELootLockerServerPublisherAccountScopeKind Kind)
+    {
+        switch (Kind)
+        {
+        case ELootLockerServerPublisherAccountScopeKind::Publisher:
+            return TEXT("publisher");
+        case ELootLockerServerPublisherAccountScopeKind::Franchise:
+            return TEXT("franchise");
+        default:
+            return FString();
+        }
+    }
+
     FString LoginRequestToJsonString(const FLootLockerServerPublisherAccountLoginRequest& Request)
     {
         const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
@@ -19,9 +32,10 @@ namespace
         JsonObject->SetStringField(TEXT("email"), Request.Email);
         JsonObject->SetStringField(TEXT("password"), Request.Password);
 
-        if (!Request.Scope_kind.IsEmpty())
+        const FString ScopeKind = ScopeKindToWire(Request.Scope_kind);
+        if (!ScopeKind.IsEmpty())
         {
-            JsonObject->SetStringField(TEXT("scope_kind"), Request.Scope_kind);
+            JsonObject->SetStringField(TEXT("scope_kind"), ScopeKind);
         }
 
         if (Request.Scope_id != 0)

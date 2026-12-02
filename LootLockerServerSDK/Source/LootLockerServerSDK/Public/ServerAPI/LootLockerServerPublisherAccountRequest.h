@@ -7,6 +7,27 @@
 #include "LootLockerServerPublisherAccountRequest.generated.h"
 
 //==================================================
+// Data Definitions
+//==================================================
+
+/**
+ * The login a publisher-account request is made through.
+ *
+ * Publisher is the publisher's own login and covers every game of the publisher. Franchise is the login of
+ * one account scope and requires a scope id.
+ */
+UENUM(BlueprintType)
+enum class ELootLockerServerPublisherAccountScopeKind : uint8
+{
+    /** Omit the scope entirely. The server treats this as the publisher login. */
+    NotSet = 0 UMETA(DisplayName = "Not Set"),
+    /** The publisher's own login. Takes no scope id. */
+    Publisher = 1 UMETA(DisplayName = "Publisher"),
+    /** One franchise login of the publisher. Requires a scope id. */
+    Franchise = 2 UMETA(DisplayName = "Franchise"),
+};
+
+//==================================================
 // Request Definitions
 //==================================================
 
@@ -32,9 +53,9 @@ struct FLootLockerServerPublisherAccountLoginRequest
 
     /** Optional: The login to sign in through, publisher or franchise. Leave empty for the publisher login. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LootLockerServer")
-    FString Scope_kind = "";
+    ELootLockerServerPublisherAccountScopeKind Scope_kind = ELootLockerServerPublisherAccountScopeKind::NotSet;
 
-    /** Optional: The account scope id of a franchise login. Required with Scope_kind = franchise. */
+    /** Optional: The account scope id of a franchise login. Required with Scope_kind = Franchise. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LootLockerServer")
     int64 Scope_id = 0;
 };
@@ -118,7 +139,7 @@ struct FLootLockerServerPublisherAccountSessionResponse : public FLootLockerServ
 
     /** The login the session acts for: publisher or franchise. */
     UPROPERTY(BlueprintReadWrite, Category = "LootLockerServer")
-    FString Scope_kind = "";
+    ELootLockerServerPublisherAccountScopeKind Scope_kind = ELootLockerServerPublisherAccountScopeKind::NotSet;
 
     /** The organisation id for a publisher session, the account scope id for a franchise session. */
     UPROPERTY(BlueprintReadWrite, Category = "LootLockerServer")
@@ -176,11 +197,11 @@ struct FLootLockerServerPublisherAccountGameSession
 
     /** The game session's start time, as the session store wrote it. */
     UPROPERTY(BlueprintReadWrite, Category = "LootLockerServer")
-    FString Started_at = "";
+    FDateTime Started_at = FDateTime(0);
 
     /** The last time the game session was touched. */
     UPROPERTY(BlueprintReadWrite, Category = "LootLockerServer")
-    FString Last_seen = "";
+    FDateTime Last_seen = FDateTime(0);
 };
 
 /**
@@ -197,7 +218,7 @@ struct FLootLockerServerPublisherAccountSession
 
     /** The scope kind stamped on the session at login. */
     UPROPERTY(BlueprintReadWrite, Category = "LootLockerServer")
-    FString Scope_kind = "";
+    ELootLockerServerPublisherAccountScopeKind Scope_kind = ELootLockerServerPublisherAccountScopeKind::NotSet;
 
     /** The publisher id for a publisher scope, the franchise scope id otherwise. */
     UPROPERTY(BlueprintReadWrite, Category = "LootLockerServer")
