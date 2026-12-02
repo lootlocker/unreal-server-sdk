@@ -22,6 +22,7 @@ enum class ELootLockerServerCatalogEntryEntityKind : uint8
     Progression_Points = 2,
     Progression_Reset = 3,
     Group = 4,
+    Item_Template = 5,
 };
 
 /**
@@ -452,6 +453,40 @@ struct FLootLockerServerCatalogCurrencyDetails
 };
 
 /**
+ * Holds details about an item template catalog entity.
+ */
+USTRUCT(BlueprintType, Category = "LootLockerServer")
+struct FLootLockerServerCatalogItemTemplateDetails
+{
+    GENERATED_BODY()
+    /**
+     * The name of this item template
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FString Name;
+    /**
+     * The type of the item (instanced or stackable)
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FString Item_type;
+    /**
+     * True if the item can be consumed by the player
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    bool Consumable = false;
+    /**
+     * The unique identifying ulid of this item template
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FString Id;
+    /**
+     * The catalog listing id for this item template detail
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FString Catalog_listing_id;
+};
+
+/**
  * Holds details about a catalog group entity.
  */
 USTRUCT(BlueprintType, Category = "LootLockerServer")
@@ -520,6 +555,8 @@ struct FLootLockerServerInlinedGroupAssociation
     FLootLockerServerCatalogProgressionPointDetails Progression_point_detail;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerCatalogProgressionResetDetails Progression_reset_detail;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerCatalogItemTemplateDetails Item_template_detail;
 };
 
 /**
@@ -558,6 +595,8 @@ struct FLootLockerServerListCatalogItemsByIdEntry : public FLootLockerServerCata
     FLootLockerServerCatalogProgressionResetDetails Progression_reset_detail;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerInlinedGroupDetailsWithAssociations Group_detail;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerCatalogItemTemplateDetails Item_template_detail;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     TArray<FLootLockerServerMetadataEntry> Metadata;
 };
@@ -662,6 +701,11 @@ struct FLootLockerServerListCatalogPricesResponse : public FLootLockerServerResp
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     TArray<FLootLockerServerCatalogGroupDetails> Group_details;
+    /**
+     * Details for catalog entries with entity_kind == Item_Template
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    TArray<FLootLockerServerCatalogItemTemplateDetails> Item_template_details;
     /**
      * Pagination information — use Next_cursor to fetch subsequent pages
      */
