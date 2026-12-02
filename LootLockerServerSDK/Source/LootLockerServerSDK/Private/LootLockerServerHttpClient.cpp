@@ -244,14 +244,22 @@ void ULootLockerServerHttpClient::LogFailedRequestInformation(const FLootLockerS
     LogEntry.Path = Endpoint;
     LogEntry.StatusCode = Response.StatusCode;
     LogEntry.Duration = (FDateTime::Now() - RequestStartTime).GetTotalSeconds();
-    LogEntry.RequestData = Data;
+    // A publisher-account body carries an email and a password, and its answer carries a session
+    // token. Both are bearer credentials, so they are redacted before the entry reaches the log line
+    // or the OnHttpLogEntry broadcast.
+    const bool bCarriesCredential = LootLockerServerUtilities::CarriesCredential(Endpoint);
+    LogEntry.RequestData = bCarriesCredential
+        ? LootLockerServerUtilities::RedactCredentialFieldsForLogging(Data)
+        : Data;
     // Only player-file endpoints can return a signed download URL, so every other response skips
     // the redaction entirely. When it does apply, redact here so both the log line and the
     // OnHttpLogEntry broadcast (which feeds the in-editor log UI) never carry a bearer credential.
     const bool bCanCarrySignedUrl = LootLockerServerUtilities::CanReturnSignedDownloadUrl(Endpoint);
     LogEntry.ResponseData = bCanCarrySignedUrl
         ? LootLockerServerUtilities::RedactSignedDownloadUrlsForLogging(Response.FullTextFromServer)
-        : Response.FullTextFromServer;
+        : bCarriesCredential
+            ? LootLockerServerUtilities::RedactCredentialFieldsForLogging(Response.FullTextFromServer)
+            : Response.FullTextFromServer;
     LogEntry.RequestHeaders = DelimitedRequestHeaders;
     LogEntry.ResponseHeaders = FString::Join(ResponseHeaders, TEXT("\n"));
     LogEntry.bSuccess = false;
@@ -263,6 +271,10 @@ void ULootLockerServerHttpClient::LogFailedRequestInformation(const FLootLockerS
     {
         LogEntry.ErrorData.Message = LootLockerServerUtilities::RedactSignedDownloadUrlsForLogging(LogEntry.ErrorData.Message);
     }
+    else if (bCarriesCredential)
+    {
+        LogEntry.ErrorData.Message = LootLockerServerUtilities::RedactCredentialFieldsForLogging(LogEntry.ErrorData.Message);
+    }
     FLootLockerServerLogger::LogHttpRequest(LogEntry);
 }
 
@@ -273,12 +285,20 @@ void ULootLockerServerHttpClient::LogSuccessfulRequestInformation(const FLootLoc
     LogEntry.Path = Endpoint;
     LogEntry.StatusCode = Response.StatusCode;
     LogEntry.Duration = (FDateTime::Now() - RequestStartTime).GetTotalSeconds();;
-    LogEntry.RequestData = Data;
+    // A publisher-account body carries an email and a password, and its answer carries a session
+    // token. Both are bearer credentials, so they are redacted before the entry reaches the log line
+    // or the OnHttpLogEntry broadcast.
+    const bool bCarriesCredential = LootLockerServerUtilities::CarriesCredential(Endpoint);
+    LogEntry.RequestData = bCarriesCredential
+        ? LootLockerServerUtilities::RedactCredentialFieldsForLogging(Data)
+        : Data;
     // Only player-file endpoints can return a signed download URL, so every other response skips
     // the redaction entirely.
     LogEntry.ResponseData = LootLockerServerUtilities::CanReturnSignedDownloadUrl(Endpoint)
         ? LootLockerServerUtilities::RedactSignedDownloadUrlsForLogging(Response.FullTextFromServer)
-        : Response.FullTextFromServer;
+        : bCarriesCredential
+            ? LootLockerServerUtilities::RedactCredentialFieldsForLogging(Response.FullTextFromServer)
+            : Response.FullTextFromServer;
     LogEntry.RequestHeaders = DelimitedRequestHeaders;
     LogEntry.ResponseHeaders = FString::Join(ResponseHeaders, TEXT("\n"));
     LogEntry.bSuccess = true;

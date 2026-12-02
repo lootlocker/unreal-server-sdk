@@ -160,6 +160,40 @@ namespace LootLockerServerUtilities
         RedactSignedDownloadUrlsInObject(JsonObject, bRedacted);
         return bRedacted ? FStringFromJsonObject(JsonObject) : JsonBody;
     }
+
+    FString RedactCredentialFieldsForLogging(const FString& JsonBody)
+    {
+        if (JsonBody.IsEmpty())
+        {
+            return JsonBody;
+        }
+
+        const TSharedPtr<FJsonObject> JsonObject = JsonObjectFromFString(JsonBody);
+        if (!JsonObject.IsValid())
+        {
+            return JsonBody;
+        }
+
+        // The fields a publisher-account body or answer carries a credential in. The shape is kept so a
+        // log still shows which fields were sent, and only the values are replaced.
+        static const TCHAR* CredentialFields[] = {
+            TEXT("password"),
+            TEXT("token"),
+            TEXT("email"),
+        };
+
+        bool bRedacted = false;
+        for (const TCHAR* Field : CredentialFields)
+        {
+            if (JsonObject->HasField(Field))
+            {
+                JsonObject->SetStringField(Field, TEXT("[redacted]"));
+                bRedacted = true;
+            }
+        }
+
+        return bRedacted ? FStringFromJsonObject(JsonObject) : JsonBody;
+    }
 }
 
 FString ULootLockerServerEnumUtils::GetEnum(const TCHAR* Enum, int32 EnumValue)
