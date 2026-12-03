@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "LootLockerServerResponse.h"
 #include "ServerAPI/LootLockerServerMetadataRequest.h"
+#include "ServerAPI/LootLockerServerItemRequestHandler.h"
 #include "LootLockerServerCatalogRequest.generated.h"
 
 //==================================================
@@ -468,7 +469,7 @@ struct FLootLockerServerCatalogItemTemplateDetails
      * The type of the item (instanced or stackable)
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString Item_type;
+        ELootLockerServerItemType Item_type = ELootLockerServerItemType::Unknown;
     /**
      * True if the item can be consumed by the player
      */
