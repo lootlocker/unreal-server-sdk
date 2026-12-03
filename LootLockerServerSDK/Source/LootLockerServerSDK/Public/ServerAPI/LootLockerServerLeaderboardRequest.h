@@ -323,32 +323,6 @@ struct FLootLockerServerLeaderboardSchedule
 };
 
 USTRUCT(BlueprintType)
-struct FLootLockerServerLeaderboardGroupRewardAssociation
-{
-    GENERATED_BODY()
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    ELootLockerServerLeaderboardRewardEntityKind kind = ELootLockerServerLeaderboardRewardEntityKind::Asset;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardCurrencyReward currency;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardProgressionResetReward progression_reset;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardProgressionPointsReward progression_points;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardAssetReward asset;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardPlatformKeyReward platform_key;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardPlayerMetadataReward player_metadata;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardFileReward file;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardDiscordRoleReward discord_role;
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FLootLockerServerLeaderboardItemTemplateReward item_template;
-};
-
-USTRUCT(BlueprintType)
 struct FLootLockerServerLeaderboardPlatformKeyRewardDetails
 {
     GENERATED_BODY()
@@ -482,6 +456,32 @@ struct FLootLockerServerLeaderboardItemTemplateReward
     int count = 0;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString reward_id;
+};
+
+USTRUCT(BlueprintType)
+struct FLootLockerServerLeaderboardGroupRewardAssociation
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    ELootLockerServerLeaderboardRewardEntityKind kind = ELootLockerServerLeaderboardRewardEntityKind::Asset;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardCurrencyReward currency;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardProgressionResetReward progression_reset;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardProgressionPointsReward progression_points;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardAssetReward asset;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardPlatformKeyReward platform_key;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardPlayerMetadataReward player_metadata;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardFileReward file;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardDiscordRoleReward discord_role;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
+    FLootLockerServerLeaderboardItemTemplateReward item_template;
 };
 
 USTRUCT(BlueprintType)
