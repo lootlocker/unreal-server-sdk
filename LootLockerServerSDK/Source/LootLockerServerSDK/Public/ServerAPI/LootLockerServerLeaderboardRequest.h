@@ -170,9 +170,9 @@ struct FLootLockerServerLeaderboardAssetReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerAssetRewardDetails details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -206,9 +206,9 @@ struct FLootLockerServerLeaderboardCurrencyReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString amount;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -236,9 +236,9 @@ struct FLootLockerServerLeaderboardProgressionResetReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString progression_id;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -268,9 +268,9 @@ struct FLootLockerServerLeaderboardProgressionPointsReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerProgressionPointRewardDetails details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -339,9 +339,9 @@ struct FLootLockerServerLeaderboardPlatformKeyReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerLeaderboardPlatformKeyRewardDetails details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -367,9 +367,9 @@ struct FLootLockerServerLeaderboardPlayerMetadataReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerLeaderboardPlayerMetadataRewardDetails details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -387,9 +387,9 @@ struct FLootLockerServerLeaderboardFileReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString reward_id;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -415,9 +415,9 @@ struct FLootLockerServerLeaderboardDiscordRoleReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString updated_at;
+    FDateTime updated_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerLeaderboardDiscordRoleRewardDetails details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -447,7 +447,7 @@ struct FLootLockerServerLeaderboardItemTemplateReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FLootLockerServerLeaderboardItemTemplateRewardDetails details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -499,7 +499,7 @@ struct FLootLockerServerLeaderboardGroupReward
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString created_at;
+    FDateTime created_at = FDateTime(0);
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString name;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
