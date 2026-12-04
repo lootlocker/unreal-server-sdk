@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "LootLockerServerResponse.h"
+#include "ServerAPI/LootLockerServerPlayerRequest.h"
+#include "ServerAPI/LootLockerServerItemRequestHandler.h"
 #include "LootLockerServerLeaderboardRequest.generated.h"
 
 //==================================================
@@ -56,6 +58,18 @@ enum class ELootLockerServerLeaderboardRewardEntityKind : uint8
     File = 7,
     Discord_Role = 8,
     Item_Template = 9,
+};
+
+/**
+ The kind of entity a player metadata reward applies to.
+ */
+UENUM(BlueprintType, Category = "LootLocker")
+enum class ELootLockerServerEntityType : uint8
+{
+    Unknown = 0,
+    Player = 1,
+    Character = 2,
+    Item = 3,
 };
 
 //==================================================
@@ -329,7 +343,7 @@ struct FLootLockerServerLeaderboardPlatformKeyRewardDetails
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString campaign_name;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString platform;
+    ELootLockerServerCreatePlayerPlatforms platform = ELootLockerServerCreatePlayerPlatforms::Steam;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString id;
 };
@@ -355,7 +369,7 @@ struct FLootLockerServerLeaderboardPlayerMetadataRewardDetails
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString entity_type;
+    ELootLockerServerEntityType entity_type = ELootLockerServerEntityType::Unknown;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString key_name;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -375,7 +389,7 @@ struct FLootLockerServerLeaderboardPlayerMetadataReward
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString reward_id;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString entity_type;
+    ELootLockerServerEntityType entity_type = ELootLockerServerEntityType::Unknown;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString key_name;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
@@ -435,7 +449,7 @@ struct FLootLockerServerLeaderboardItemTemplateRewardDetails
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     FString name;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
-    FString item_type;
+    ELootLockerServerItemType item_type = ELootLockerServerItemType::Unknown;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
     bool consumable = false;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLockerServer")
