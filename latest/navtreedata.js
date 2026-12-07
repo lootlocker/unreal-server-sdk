@@ -54,10 +54,11 @@ var NAVTREEINDEX =
 "annotated.html",
 "functions_func_a.html",
 "group__Progressions.html",
-"structFLootLockerServerCatalogProgressionResetDetails.html",
-"structFLootLockerServerInlinedGroupAssociation.html#a1e0a91b730b0e4db6b26eaeaac579b69",
-"structFLootLockerServerListFriendsResponse.html",
-"structFLootLockerServerPlayerPersistentStorageUpdateEntryOrdered.html"
+"structFLootLockerServerCatalogProgressionPointDetails.html",
+"structFLootLockerServerIndexBasedPagination.html",
+"structFLootLockerServerLeaderboardRewardArgs.html#a61464f98c9ed40e5b4b475663c97267a",
+"structFLootLockerServerPlayerHeroItemRentalData.html#a81640e6b5e71d29f7062b4c91d7b2889",
+"structFLootLockerServerSinglePlayerProgressionWithRewardsResponse.html#a6c97bda80a3f7c53ad944a82a7c60c95"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

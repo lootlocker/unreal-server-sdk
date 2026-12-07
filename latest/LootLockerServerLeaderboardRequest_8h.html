@@ -6,7 +6,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LootLocker Unreal Server SDK: LootLockerServerSDK/Source/LootLockerServerSDK/Public/ServerAPI/LootLockerServerLeaderboardRequest.h File Reference</title>
+<title>LootLocker Unreal Server SDK: LootLockerServerLeaderboardRequest.h File Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal-server/latest/LootLockerServerLeaderboardRequest_8h.html"/>
+<meta name="description" content="Go to the source code of this file."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal Server SDK</a>
-      <span id="ll-topnav-version">v7.1.1</span>
+      <span id="ll-topnav-version">v7.2.0</span>
       <a href="https://github.com/lootlocker/unreal-server-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal Server SDK<span id="projectnumber">&#160;7.1.1</span>
+   <div id="projectname">LootLocker Unreal Server SDK<span id="projectnumber">&#160;7.2.0</span>
    </div>
    <div id="projectbrief">Server-side backend SDK for Unreal Engine</div>
   </td>
@@ -209,26 +211,52 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">LootLockerServerLeaderboardRequest.h File Reference</div></div>
+  <div class="headertitle"><h1 class="title">LootLockerServerLeaderboardRequest.h File Reference</h1></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;CoreMinimal.h&quot;</code><br />
 <code>#include &quot;<a class="el" href="LootLockerServerResponse_8h_source.html">LootLockerServerResponse.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="LootLockerServerPlayerRequest_8h_source.html">ServerAPI/LootLockerServerPlayerRequest.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="LootLockerServerItemRequestHandler_8h_source.html">ServerAPI/LootLockerServerItemRequestHandler.h</a>&quot;</code><br />
 <code>#include &quot;LootLockerServerLeaderboardRequest.generated.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for LootLockerServerLeaderboardRequest.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="LootLockerServerLeaderboardRequest_8h__incl.png" border="0" usemap="#aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2ServerAPI_2LootLockerServerLeaderboardRequest_8h" loading="lazy" alt=""/></div>
 <map name="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2ServerAPI_2LootLockerServerLeaderboardRequest_8h" id="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2ServerAPI_2LootLockerServerLeaderboardRequest_8h">
-<area shape="rect" title=" " alt="" coords="126,5,374,84"/>
-<area shape="rect" title=" " alt="" coords="5,140,122,168"/>
-<area shape="poly" title=" " alt="" coords="181,87,101,135,98,130,184,82"/>
-<area shape="rect" href="LootLockerServerResponse_8h.html" title=" " alt="" coords="146,140,354,168"/>
-<area shape="poly" title=" " alt="" coords="252,82,253,126,248,124,249,87"/>
-<area shape="rect" title=" " alt="" coords="379,132,593,177"/>
-<area shape="poly" title=" " alt="" coords="336,82,427,125,422,126,335,87"/>
-<area shape="rect" title=" " alt="" coords="111,225,389,252"/>
-<area shape="poly" title=" " alt="" coords="252,167,252,211,248,208,248,171"/>
+<area shape="rect" title=" " alt="" coords="488,5,736,84"/>
+<area shape="rect" title=" " alt="" coords="503,326,620,354"/>
+<area shape="poly" title=" " alt="" coords="605,82,596,132,567,312,563,309,591,132,601,87"/>
+<area shape="rect" href="LootLockerServerResponse_8h.html" title=" " alt="" coords="644,326,852,354"/>
+<area shape="poly" title=" " alt="" coords="617,82,625,129,640,176,659,215,683,252,729,315,724,313,678,255,655,218,635,178,620,130,614,87"/>
+<area shape="rect" href="LootLockerServerPlayerRequest_8h.html" title=" " alt="" coords="324,225,524,269"/>
+<area shape="poly" title=" " alt="" coords="578,83,456,215,453,211,573,86"/>
+<area shape="rect" href="LootLockerServerItemRequestHandler_8h.html" title=" " alt="" coords="649,132,850,177"/>
+<area shape="poly" title=" " alt="" coords="662,82,712,122,707,122,661,87"/>
+<area shape="rect" title=" " alt="" coords="874,132,1088,177"/>
+<area shape="poly" title=" " alt="" coords="736,79,895,127,890,128,736,85"/>
+<area shape="rect" title=" " alt="" coords="609,410,887,438"/>
+<area shape="poly" title=" " alt="" coords="750,352,750,396,746,393,746,356"/>
+<area shape="poly" title=" " alt="" coords="457,267,532,317,526,317,456,272"/>
+<area shape="poly" title=" " alt="" coords="502,267,689,321,684,322,501,273"/>
+<area shape="rect" title=" " alt="" coords="339,326,480,354"/>
+<area shape="poly" title=" " alt="" coords="422,268,416,312,412,309,419,272"/>
+<area shape="rect" title=" " alt="" coords="5,326,315,354"/>
+<area shape="poly" title=" " alt="" coords="359,271,214,323,212,318,363,268"/>
+<area shape="poly" title=" " alt="" coords="730,176,587,317,584,313,725,178"/>
+<area shape="poly" title=" " alt="" coords="747,175,741,225,741,269,746,312,741,309,736,269,736,224,743,179"/>
+<area shape="rect" href="LootLockerServerMetadataRequest_8h.html" title=" " alt="" coords="990,225,1191,269"/>
+<area shape="poly" title=" " alt="" coords="831,175,997,220,992,221,831,180"/>
+<area shape="rect" title=" " alt="" coords="750,225,967,269"/>
+<area shape="poly" title=" " alt="" coords="776,174,824,215,818,214,775,180"/>
+<area shape="poly" title=" " alt="" coords="987,268,979,272,881,285,805,293,729,302,633,320,617,324,616,318,631,315,728,297,804,288,881,280,978,267,993,267"/>
+<area shape="poly" title=" " alt="" coords="1011,269,813,324,812,319,1006,270"/>
+<area shape="rect" title=" " alt="" coords="877,326,1014,354"/>
+<area shape="poly" title=" " alt="" coords="1058,269,980,320,978,315,1053,271"/>
+<area shape="rect" title=" " alt="" coords="1038,326,1170,354"/>
+<area shape="poly" title=" " alt="" coords="1095,268,1102,312,1098,309,1092,272"/>
+<area shape="rect" title=" " alt="" coords="1194,317,1390,362"/>
+<area shape="poly" title=" " alt="" coords="1139,267,1233,311,1227,310,1138,273"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -260,6 +288,15 @@ Data Structures</h2></td></tr>
 <tr class="memitem:FLootLockerServerLeaderboardRewardArgs" id="r_FLootLockerServerLeaderboardRewardArgs"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardRewardArgs.html">FLootLockerServerLeaderboardRewardArgs</a></td></tr>
 <tr class="memitem:FLootLockerServerLeaderboardDetailPredicates" id="r_FLootLockerServerLeaderboardDetailPredicates"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardDetailPredicates.html">FLootLockerServerLeaderboardDetailPredicates</a></td></tr>
 <tr class="memitem:FLootLockerServerLeaderboardSchedule" id="r_FLootLockerServerLeaderboardSchedule"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardSchedule.html">FLootLockerServerLeaderboardSchedule</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardPlatformKeyRewardDetails" id="r_FLootLockerServerLeaderboardPlatformKeyRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardPlatformKeyRewardDetails.html">FLootLockerServerLeaderboardPlatformKeyRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardPlatformKeyReward" id="r_FLootLockerServerLeaderboardPlatformKeyReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardPlatformKeyReward.html">FLootLockerServerLeaderboardPlatformKeyReward</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardPlayerMetadataRewardDetails" id="r_FLootLockerServerLeaderboardPlayerMetadataRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardPlayerMetadataRewardDetails.html">FLootLockerServerLeaderboardPlayerMetadataRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardPlayerMetadataReward" id="r_FLootLockerServerLeaderboardPlayerMetadataReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardPlayerMetadataReward.html">FLootLockerServerLeaderboardPlayerMetadataReward</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardFileReward" id="r_FLootLockerServerLeaderboardFileReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardFileReward.html">FLootLockerServerLeaderboardFileReward</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardDiscordRoleRewardDetails" id="r_FLootLockerServerLeaderboardDiscordRoleRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardDiscordRoleRewardDetails.html">FLootLockerServerLeaderboardDiscordRoleRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardDiscordRoleReward" id="r_FLootLockerServerLeaderboardDiscordRoleReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardDiscordRoleReward.html">FLootLockerServerLeaderboardDiscordRoleReward</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardItemTemplateRewardDetails" id="r_FLootLockerServerLeaderboardItemTemplateRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardItemTemplateRewardDetails.html">FLootLockerServerLeaderboardItemTemplateRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerServerLeaderboardItemTemplateReward" id="r_FLootLockerServerLeaderboardItemTemplateReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardItemTemplateReward.html">FLootLockerServerLeaderboardItemTemplateReward</a></td></tr>
 <tr class="memitem:FLootLockerServerLeaderboardGroupRewardAssociation" id="r_FLootLockerServerLeaderboardGroupRewardAssociation"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardGroupRewardAssociation.html">FLootLockerServerLeaderboardGroupRewardAssociation</a></td></tr>
 <tr class="memitem:FLootLockerServerLeaderboardGroupRewardMetadata" id="r_FLootLockerServerLeaderboardGroupRewardMetadata"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardGroupRewardMetadata.html">FLootLockerServerLeaderboardGroupRewardMetadata</a></td></tr>
 <tr class="memitem:FLootLockerServerLeaderboardGroupReward" id="r_FLootLockerServerLeaderboardGroupReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerLeaderboardGroupReward.html">FLootLockerServerLeaderboardGroupReward</a></td></tr>
@@ -322,9 +359,21 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a56af52b1508e2482aa7528645d79a064a6b177f161f23a5b58f59f1784891f575">Progression_Reset</a> = 3
 , <br />
 &#160;&#160;<a class="el" href="#a56af52b1508e2482aa7528645d79a064a03937134cedab9078be39a77ee3a48a0">Group</a> = 4
+, <a class="el" href="#a56af52b1508e2482aa7528645d79a064a91fcdd56c92ea2d9d3fb3f60ed4fc422">Platform_Key</a> = 5
+, <a class="el" href="#a56af52b1508e2482aa7528645d79a064aa8b1bd923d18fe0a869b3a1eae79278c">Player_Metadata</a> = 6
+, <a class="el" href="#a56af52b1508e2482aa7528645d79a064a0b27918290ff5323bea1e3b78a9cf04e">File</a> = 7
+, <br />
+&#160;&#160;<a class="el" href="#a56af52b1508e2482aa7528645d79a064abab7bf54f1cacdfa04a42a0bacbc47f2">Discord_Role</a> = 8
+, <a class="el" href="#a56af52b1508e2482aa7528645d79a064a8a2e8705b321009a81a731229ecb3745">Item_Template</a> = 9
 <br />
  }</td></tr>
 <tr class="memdesc:a56af52b1508e2482aa7528645d79a064"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which kind of reward this leaderboard contains.  <a href="#a56af52b1508e2482aa7528645d79a064">More...</a><br /></td></tr>
+<tr class="memitem:aff5a8dbaeb594a5d1be92c8dd326f313" id="r_aff5a8dbaeb594a5d1be92c8dd326f313"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff5a8dbaeb594a5d1be92c8dd326f313">ELootLockerServerEntityType</a> : uint8 { <a class="el" href="#aff5a8dbaeb594a5d1be92c8dd326f313a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 0
+, <a class="el" href="#aff5a8dbaeb594a5d1be92c8dd326f313a636da1d35e805b00eae0fcd8333f9234">Player</a> = 1
+, <a class="el" href="#aff5a8dbaeb594a5d1be92c8dd326f313a76a40e4f974fd895a0a2598c1cee28b4">Character</a> = 2
+, <a class="el" href="#aff5a8dbaeb594a5d1be92c8dd326f313a7d74f3b92b19da5e606d737d339a9679">Item</a> = 3
+ }</td></tr>
+<tr class="memdesc:aff5a8dbaeb594a5d1be92c8dd326f313"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kind of entity a player metadata reward applies to.  <a href="#aff5a8dbaeb594a5d1be92c8dd326f313">More...</a><br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a7aafc0abcd7ed4c653790c984ad28a4f" name="a7aafc0abcd7ed4c653790c984ad28a4f"></a>
@@ -538,6 +587,36 @@ Enumerations</h2></td></tr>
 </div>
 </div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="aff5a8dbaeb594a5d1be92c8dd326f313" name="aff5a8dbaeb594a5d1be92c8dd326f313"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff5a8dbaeb594a5d1be92c8dd326f313">&#9670;&#160;</a></span>ELootLockerServerEntityType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aff5a8dbaeb594a5d1be92c8dd326f313">ELootLockerServerEntityType</a> : uint8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The kind of entity a player metadata reward applies to. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aff5a8dbaeb594a5d1be92c8dd326f313a88183b946cc5f0e8c96b2e66e1c74a7e" name="aff5a8dbaeb594a5d1be92c8dd326f313a88183b946cc5f0e8c96b2e66e1c74a7e"></a>Unknown&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff5a8dbaeb594a5d1be92c8dd326f313a636da1d35e805b00eae0fcd8333f9234" name="aff5a8dbaeb594a5d1be92c8dd326f313a636da1d35e805b00eae0fcd8333f9234"></a>Player&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff5a8dbaeb594a5d1be92c8dd326f313a76a40e4f974fd895a0a2598c1cee28b4" name="aff5a8dbaeb594a5d1be92c8dd326f313a76a40e4f974fd895a0a2598c1cee28b4"></a>Character&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff5a8dbaeb594a5d1be92c8dd326f313a7d74f3b92b19da5e606d737d339a9679" name="aff5a8dbaeb594a5d1be92c8dd326f313a7d74f3b92b19da5e606d737d339a9679"></a>Item&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <a id="aa3ce89a29d78c4b2034b5f571e35718b" name="aa3ce89a29d78c4b2034b5f571e35718b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa3ce89a29d78c4b2034b5f571e35718b">&#9670;&#160;</a></span>ELootLockerServerLeaderboardDirection</h2>
 
@@ -593,6 +672,11 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064a57110c4e7cd03218864bf9155573e1dd" name="a56af52b1508e2482aa7528645d79a064a57110c4e7cd03218864bf9155573e1dd"></a>Progression_Points&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064a6b177f161f23a5b58f59f1784891f575" name="a56af52b1508e2482aa7528645d79a064a6b177f161f23a5b58f59f1784891f575"></a>Progression_Reset&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064a03937134cedab9078be39a77ee3a48a0" name="a56af52b1508e2482aa7528645d79a064a03937134cedab9078be39a77ee3a48a0"></a>Group&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064a91fcdd56c92ea2d9d3fb3f60ed4fc422" name="a56af52b1508e2482aa7528645d79a064a91fcdd56c92ea2d9d3fb3f60ed4fc422"></a>Platform_Key&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064aa8b1bd923d18fe0a869b3a1eae79278c" name="a56af52b1508e2482aa7528645d79a064aa8b1bd923d18fe0a869b3a1eae79278c"></a>Player_Metadata&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064a0b27918290ff5323bea1e3b78a9cf04e" name="a56af52b1508e2482aa7528645d79a064a0b27918290ff5323bea1e3b78a9cf04e"></a>File&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064abab7bf54f1cacdfa04a42a0bacbc47f2" name="a56af52b1508e2482aa7528645d79a064abab7bf54f1cacdfa04a42a0bacbc47f2"></a>Discord_Role&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56af52b1508e2482aa7528645d79a064a8a2e8705b321009a81a731229ecb3745" name="a56af52b1508e2482aa7528645d79a064a8a2e8705b321009a81a731229ecb3745"></a>Item_Template&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>

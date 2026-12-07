@@ -1,21 +1,28 @@
 <map id="LootLockerServerSDK/Source/LootLockerServerSDK/Public/ServerAPI/LootLockerServerCatalogRequest.h" name="LootLockerServerSDK/Source/LootLockerServerSDK/Public/ServerAPI/LootLockerServerCatalogRequest.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="194,5,442,84"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,233,122,261"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="270,87,94,226,90,221,268,82"/>
-<area shape="rect" id="Node000003" href="$LootLockerServerResponse_8h.html" title=" " alt="" coords="146,233,354,261"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="298,82,278,133,265,178,257,219,252,216,260,176,273,131,295,87"/>
-<area shape="rect" id="Node000005" href="$LootLockerServerMetadataRequest_8h.html" title=" " alt="" coords="287,132,488,177"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="344,82,368,119,363,119,342,87"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="512,140,831,168"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="442,81,617,135,612,136,442,86"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="111,317,389,345"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="252,260,252,303,248,300,248,263"/>
-<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="305,180,135,227,123,231,120,226,133,222,307,175"/>
-<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="357,176,284,227,281,222,352,178"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="379,233,516,261"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="403,175,433,221,428,220,401,179"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="540,233,672,261"/>
-<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="440,175,563,227,558,227,439,180"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="696,225,892,269"/>
-<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="485,175,684,220,679,221,485,180"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="372,5,619,84"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,326,122,354"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="398,86,281,146,218,184,160,227,116,271,83,314,78,311,112,267,156,223,216,180,279,142,402,83"/>
+<area shape="rect" id="Node000003" href="$LootLockerServerResponse_8h.html" title=" " alt="" coords="682,326,890,354"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="585,82,633,108,680,140,725,178,763,223,774,244,782,267,788,311,783,308,776,268,769,246,759,226,722,182,677,144,630,112,585,87"/>
+<area shape="rect" id="Node000005" href="$LootLockerServerMetadataRequest_8h.html" title=" " alt="" coords="258,225,458,269"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="432,83,406,108,386,133,370,171,362,211,358,208,365,170,381,131,403,104,428,86"/>
+<area shape="rect" id="Node000009" href="$LootLockerServerItemRequestHandler_8h.html" title=" " alt="" coords="395,132,596,177"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="497,82,498,118,493,115,494,87"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="823,140,1141,168"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="620,71,910,136,905,138,620,76"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="647,410,925,438"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="788,352,788,396,784,393,784,356"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="287,272,122,323,120,318,288,267"/>
+<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="459,267,711,321,706,323,458,272"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="146,326,283,354"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="326,269,249,320,246,315,321,271"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="307,326,438,354"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="363,267,371,311,366,309,360,272"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="463,317,658,362"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="407,267,501,310,496,311,406,273"/>
+<area shape="poly" id="edge11_Node000009_Node000002" title=" " alt="" coords="393,178,322,200,247,227,162,273,94,319,91,314,160,268,245,222,320,195,397,175"/>
+<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="496,175,501,223,509,247,523,267,546,279,592,292,710,322,704,322,591,298,544,284,519,271,504,249,496,224,493,179"/>
+<area shape="poly" id="edge13_Node000009_Node000005" title=" " alt="" coords="465,176,405,218,402,214,460,179"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="533,225,749,269"/>
+<area shape="poly" id="edge14_Node000009_Node000010" title=" " alt="" coords="531,175,596,216,591,216,530,180"/>
 </map>

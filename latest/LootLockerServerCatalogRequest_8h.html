@@ -6,7 +6,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LootLocker Unreal Server SDK: LootLockerServerSDK/Source/LootLockerServerSDK/Public/ServerAPI/LootLockerServerCatalogRequest.h File Reference</title>
+<title>LootLocker Unreal Server SDK: LootLockerServerCatalogRequest.h File Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal-server/latest/LootLockerServerCatalogRequest_8h.html"/>
+<meta name="description" content="Go to the source code of this file."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal Server SDK</a>
-      <span id="ll-topnav-version">v7.1.1</span>
+      <span id="ll-topnav-version">v7.2.0</span>
       <a href="https://github.com/lootlocker/unreal-server-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal Server SDK<span id="projectnumber">&#160;7.1.1</span>
+   <div id="projectname">LootLocker Unreal Server SDK<span id="projectnumber">&#160;7.2.0</span>
    </div>
    <div id="projectbrief">Server-side backend SDK for Unreal Engine</div>
   </td>
@@ -209,37 +211,45 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">LootLockerServerCatalogRequest.h File Reference</div></div>
+  <div class="headertitle"><h1 class="title">LootLockerServerCatalogRequest.h File Reference</h1></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;CoreMinimal.h&quot;</code><br />
 <code>#include &quot;<a class="el" href="LootLockerServerResponse_8h_source.html">LootLockerServerResponse.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="LootLockerServerMetadataRequest_8h_source.html">ServerAPI/LootLockerServerMetadataRequest.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="LootLockerServerItemRequestHandler_8h_source.html">ServerAPI/LootLockerServerItemRequestHandler.h</a>&quot;</code><br />
 <code>#include &quot;LootLockerServerCatalogRequest.generated.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for LootLockerServerCatalogRequest.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="LootLockerServerCatalogRequest_8h__incl.png" border="0" usemap="#aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2ServerAPI_2LootLockerServerCatalogRequest_8h" loading="lazy" alt=""/></div>
 <map name="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2ServerAPI_2LootLockerServerCatalogRequest_8h" id="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2ServerAPI_2LootLockerServerCatalogRequest_8h">
-<area shape="rect" title=" " alt="" coords="194,5,442,84"/>
-<area shape="rect" title=" " alt="" coords="5,233,122,261"/>
-<area shape="poly" title=" " alt="" coords="270,87,94,226,90,221,268,82"/>
-<area shape="rect" href="LootLockerServerResponse_8h.html" title=" " alt="" coords="146,233,354,261"/>
-<area shape="poly" title=" " alt="" coords="298,82,278,133,265,178,257,219,252,216,260,176,273,131,295,87"/>
-<area shape="rect" href="LootLockerServerMetadataRequest_8h.html" title=" " alt="" coords="287,132,488,177"/>
-<area shape="poly" title=" " alt="" coords="344,82,368,119,363,119,342,87"/>
-<area shape="rect" title=" " alt="" coords="512,140,831,168"/>
-<area shape="poly" title=" " alt="" coords="442,81,617,135,612,136,442,86"/>
-<area shape="rect" title=" " alt="" coords="111,317,389,345"/>
-<area shape="poly" title=" " alt="" coords="252,260,252,303,248,300,248,263"/>
-<area shape="poly" title=" " alt="" coords="305,180,135,227,123,231,120,226,133,222,307,175"/>
-<area shape="poly" title=" " alt="" coords="357,176,284,227,281,222,352,178"/>
-<area shape="rect" title=" " alt="" coords="379,233,516,261"/>
-<area shape="poly" title=" " alt="" coords="403,175,433,221,428,220,401,179"/>
-<area shape="rect" title=" " alt="" coords="540,233,672,261"/>
-<area shape="poly" title=" " alt="" coords="440,175,563,227,558,227,439,180"/>
-<area shape="rect" title=" " alt="" coords="696,225,892,269"/>
-<area shape="poly" title=" " alt="" coords="485,175,684,220,679,221,485,180"/>
+<area shape="rect" title=" " alt="" coords="372,5,619,84"/>
+<area shape="rect" title=" " alt="" coords="5,326,122,354"/>
+<area shape="poly" title=" " alt="" coords="398,86,281,146,218,184,160,227,116,271,83,314,78,311,112,267,156,223,216,180,279,142,402,83"/>
+<area shape="rect" href="LootLockerServerResponse_8h.html" title=" " alt="" coords="682,326,890,354"/>
+<area shape="poly" title=" " alt="" coords="585,82,633,108,680,140,725,178,763,223,774,244,782,267,788,311,783,308,776,268,769,246,759,226,722,182,677,144,630,112,585,87"/>
+<area shape="rect" href="LootLockerServerMetadataRequest_8h.html" title=" " alt="" coords="258,225,458,269"/>
+<area shape="poly" title=" " alt="" coords="432,83,406,108,386,133,370,171,362,211,358,208,365,170,381,131,403,104,428,86"/>
+<area shape="rect" href="LootLockerServerItemRequestHandler_8h.html" title=" " alt="" coords="395,132,596,177"/>
+<area shape="poly" title=" " alt="" coords="497,82,498,118,493,115,494,87"/>
+<area shape="rect" title=" " alt="" coords="823,140,1141,168"/>
+<area shape="poly" title=" " alt="" coords="620,71,910,136,905,138,620,76"/>
+<area shape="rect" title=" " alt="" coords="647,410,925,438"/>
+<area shape="poly" title=" " alt="" coords="788,352,788,396,784,393,784,356"/>
+<area shape="poly" title=" " alt="" coords="287,272,122,323,120,318,288,267"/>
+<area shape="poly" title=" " alt="" coords="459,267,711,321,706,323,458,272"/>
+<area shape="rect" title=" " alt="" coords="146,326,283,354"/>
+<area shape="poly" title=" " alt="" coords="326,269,249,320,246,315,321,271"/>
+<area shape="rect" title=" " alt="" coords="307,326,438,354"/>
+<area shape="poly" title=" " alt="" coords="363,267,371,311,366,309,360,272"/>
+<area shape="rect" title=" " alt="" coords="463,317,658,362"/>
+<area shape="poly" title=" " alt="" coords="407,267,501,310,496,311,406,273"/>
+<area shape="poly" title=" " alt="" coords="393,178,322,200,247,227,162,273,94,319,91,314,160,268,245,222,320,195,397,175"/>
+<area shape="poly" title=" " alt="" coords="496,175,501,223,509,247,523,267,546,279,592,292,710,322,704,322,591,298,544,284,519,271,504,249,496,224,493,179"/>
+<area shape="poly" title=" " alt="" coords="465,176,405,218,402,214,460,179"/>
+<area shape="rect" title=" " alt="" coords="533,225,749,269"/>
+<area shape="poly" title=" " alt="" coords="531,175,596,216,591,216,530,180"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -287,6 +297,8 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds details about a progression-reset catalog entity.  <a href="structFLootLockerServerCatalogProgressionResetDetails.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FLootLockerServerCatalogCurrencyDetails" id="r_FLootLockerServerCatalogCurrencyDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerCatalogCurrencyDetails.html">FLootLockerServerCatalogCurrencyDetails</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds details about a currency catalog entity.  <a href="structFLootLockerServerCatalogCurrencyDetails.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FLootLockerServerCatalogItemTemplateDetails" id="r_FLootLockerServerCatalogItemTemplateDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerCatalogItemTemplateDetails.html">FLootLockerServerCatalogItemTemplateDetails</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds details about an item template catalog entity.  <a href="structFLootLockerServerCatalogItemTemplateDetails.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FLootLockerServerCatalogGroupDetails" id="r_FLootLockerServerCatalogGroupDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerCatalogGroupDetails.html">FLootLockerServerCatalogGroupDetails</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds details about a catalog group entity.  <a href="structFLootLockerServerCatalogGroupDetails.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FLootLockerServerCatalogPagination" id="r_FLootLockerServerCatalogPagination"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerCatalogPagination.html">FLootLockerServerCatalogPagination</a></td></tr>
@@ -327,6 +339,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a0cb260aa17a50402df08fbdf3117fa3ba6b177f161f23a5b58f59f1784891f575">Progression_Reset</a> = 3
 , <br />
 &#160;&#160;<a class="el" href="#a0cb260aa17a50402df08fbdf3117fa3ba03937134cedab9078be39a77ee3a48a0">Group</a> = 4
+, <a class="el" href="#a0cb260aa17a50402df08fbdf3117fa3ba8a2e8705b321009a81a731229ecb3745">Item_Template</a> = 5
 <br />
  }</td></tr>
 <tr class="memdesc:a0cb260aa17a50402df08fbdf3117fa3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Possible entity kinds that catalog entries can have.  <a href="#a0cb260aa17a50402df08fbdf3117fa3b">More...</a><br /></td></tr>
@@ -392,6 +405,7 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="a0cb260aa17a50402df08fbdf3117fa3ba57110c4e7cd03218864bf9155573e1dd" name="a0cb260aa17a50402df08fbdf3117fa3ba57110c4e7cd03218864bf9155573e1dd"></a>Progression_Points&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a0cb260aa17a50402df08fbdf3117fa3ba6b177f161f23a5b58f59f1784891f575" name="a0cb260aa17a50402df08fbdf3117fa3ba6b177f161f23a5b58f59f1784891f575"></a>Progression_Reset&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a0cb260aa17a50402df08fbdf3117fa3ba03937134cedab9078be39a77ee3a48a0" name="a0cb260aa17a50402df08fbdf3117fa3ba03937134cedab9078be39a77ee3a48a0"></a>Group&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0cb260aa17a50402df08fbdf3117fa3ba8a2e8705b321009a81a731229ecb3745" name="a0cb260aa17a50402df08fbdf3117fa3ba8a2e8705b321009a81a731229ecb3745"></a>Item_Template&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>

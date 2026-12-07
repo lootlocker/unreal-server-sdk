@@ -10,5 +10,6 @@ var searchData=
   ['granted_5fassets_7',['Granted_assets',['../structFLootLockerServerInvokeTriggerResponse.html#a180867e8c8568549e4d3b53de5807b52',1,'FLootLockerServerInvokeTriggerResponse']]],
   ['group_8',['group',['../structFLootLockerServerLeaderboardReward.html#a059800edefec333baa7d5fa37a0b5148',1,'FLootLockerServerLeaderboardReward']]],
   ['group_5fdetail_9',['Group_detail',['../structFLootLockerServerListCatalogItemsByIdEntry.html#ac72f03d453833860fde31fa41e44d9d2',1,'FLootLockerServerListCatalogItemsByIdEntry']]],
-  ['group_5fdetails_10',['Group_details',['../structFLootLockerServerListCatalogPricesResponse.html#aade8347d441b3dd957facef688761856',1,'FLootLockerServerListCatalogPricesResponse']]]
+  ['group_5fdetails_10',['Group_details',['../structFLootLockerServerListCatalogPricesResponse.html#aade8347d441b3dd957facef688761856',1,'FLootLockerServerListCatalogPricesResponse']]],
+  ['guild_5fid_11',['guild_id',['../structFLootLockerServerLeaderboardDiscordRoleRewardDetails.html#ac1c876a709372ed63ad6d6bd7a32dbc9',1,'FLootLockerServerLeaderboardDiscordRoleRewardDetails::guild_id'],['../structFLootLockerServerLeaderboardDiscordRoleReward.html#aeccce2e051376d0bd5442713356a60fc',1,'FLootLockerServerLeaderboardDiscordRoleReward::guild_id']]]
 ];

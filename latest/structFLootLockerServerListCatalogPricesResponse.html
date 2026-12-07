@@ -7,6 +7,8 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>LootLocker Unreal Server SDK: FLootLockerServerListCatalogPricesResponse Struct Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal-server/latest/structFLootLockerServerListCatalogPricesResponse.html"/>
+<meta name="description" content="Response containing catalog entries with entity-typed detail arrays and cursor-based pagination."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal Server SDK</a>
-      <span id="ll-topnav-version">v7.1.1</span>
+      <span id="ll-topnav-version">v7.2.0</span>
       <a href="https://github.com/lootlocker/unreal-server-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal Server SDK<span id="projectnumber">&#160;7.1.1</span>
+   <div id="projectname">LootLocker Unreal Server SDK<span id="projectnumber">&#160;7.2.0</span>
    </div>
    <div id="projectbrief">Server-side backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">FLootLockerServerListCatalogPricesResponse Struct Reference</div></div>
+  <div class="headertitle"><h1 class="title">FLootLockerServerListCatalogPricesResponse Struct Reference</h1></div>
 </div><!--header-->
 <div class="contents">
 
@@ -262,6 +264,8 @@ Data Fields</h2></td></tr>
 <tr class="memdesc:a2f3670b96ad0633c489e401de6e28db8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Details for catalog entries with entity_kind == Currency.  <br /></td></tr>
 <tr class="memitem:aade8347d441b3dd957facef688761856" id="r_aade8347d441b3dd957facef688761856"><td class="memItemLeft" align="right" valign="top">TArray&lt; <a class="el" href="structFLootLockerServerCatalogGroupDetails.html">FLootLockerServerCatalogGroupDetails</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aade8347d441b3dd957facef688761856">Group_details</a></td></tr>
 <tr class="memdesc:aade8347d441b3dd957facef688761856"><td class="mdescLeft">&#160;</td><td class="mdescRight">Details for catalog entries with entity_kind == Group.  <br /></td></tr>
+<tr class="memitem:a1251596132595dadcb7dda7855fe436c" id="r_a1251596132595dadcb7dda7855fe436c"><td class="memItemLeft" align="right" valign="top">TArray&lt; <a class="el" href="structFLootLockerServerCatalogItemTemplateDetails.html">FLootLockerServerCatalogItemTemplateDetails</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1251596132595dadcb7dda7855fe436c">Item_template_details</a></td></tr>
+<tr class="memdesc:a1251596132595dadcb7dda7855fe436c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Details for catalog entries with entity_kind == Item_Template.  <br /></td></tr>
 <tr class="memitem:a787d77ef5e75b0a49f533474a808766c" id="r_a787d77ef5e75b0a49f533474a808766c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFLootLockerServerCatalogPagination.html">FLootLockerServerCatalogPagination</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a787d77ef5e75b0a49f533474a808766c">Pagination</a></td></tr>
 <tr class="memdesc:a787d77ef5e75b0a49f533474a808766c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pagination information — use Next_cursor to fetch subsequent pages.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structFLootLockerServerResponse"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structFLootLockerServerResponse')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Data Fields inherited from <a class="el" href="structFLootLockerServerResponse.html">FLootLockerServerResponse</a></td></tr>
@@ -356,6 +360,22 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Details for catalog entries with entity_kind == Group. </p>
+
+</div>
+</div>
+<a id="a1251596132595dadcb7dda7855fe436c" name="a1251596132595dadcb7dda7855fe436c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1251596132595dadcb7dda7855fe436c">&#9670;&#160;</a></span>Item_template_details</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TArray&lt;<a class="el" href="structFLootLockerServerCatalogItemTemplateDetails.html">FLootLockerServerCatalogItemTemplateDetails</a>&gt; FLootLockerServerListCatalogPricesResponse::Item_template_details</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Details for catalog entries with entity_kind == Item_Template. </p>
 
 </div>
 </div>
