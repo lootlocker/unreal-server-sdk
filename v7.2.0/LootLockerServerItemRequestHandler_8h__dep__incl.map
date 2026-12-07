@@ -1,0 +1,11 @@
+<map id="LootLockerServerSDK/Source/LootLockerServerSDK/Public/ServerAPI/LootLockerServerItemRequestHandler.h" name="LootLockerServerSDK/Source/LootLockerServerSDK/Public/ServerAPI/LootLockerServerItemRequestHandler.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="31,5,278,84"/>
+<area shape="rect" id="Node000002" href="$LootLockerServerForCpp_8h.html" title=" " alt="" coords="36,259,273,320"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="51,96,35,113,21,133,11,154,8,171,11,189,21,209,43,236,73,257,68,259,39,240,16,212,6,191,3,171,6,152,16,131,31,109,54,91"/>
+<area shape="rect" id="Node000003" href="$LootLockerServerCatalogRequest_8h.html" title=" " alt="" coords="31,132,278,211"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,97,157,132,152,131,153,102"/>
+<area shape="rect" id="Node000004" href="$LootLockerServerLeaderboardRequest_8h.html" title=" " alt="" coords="303,132,550,211"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="253,88,344,131,339,132,252,93"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="156,224,157,259,152,257,153,228"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="324,217,226,261,224,256,319,218"/>
+</map>

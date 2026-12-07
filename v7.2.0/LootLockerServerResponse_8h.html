@@ -1,0 +1,400 @@
+<!-- HTML header for doxygen 1.15.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LootLocker Unreal Server SDK: LootLockerServerResponse.h File Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal-server/latest/LootLockerServerResponse_8h.html"/>
+<meta name="description" content="Go to the source code of this file."/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom-layout-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="lootlocker-theme.css" rel="stylesheet" type="text/css"/>
+<!-- Apply saved color scheme before first paint to prevent flash -->
+<script type="text/javascript">
+(function () {
+  try {
+    var saved = localStorage.getItem('ll-colorscheme');
+    var html = document.documentElement;
+    if (saved === 'dark') {
+      html.classList.remove('light-mode');
+      html.classList.add('dark-mode');
+    } else if (saved === 'light') {
+      html.classList.remove('dark-mode');
+      html.classList.add('light-mode');
+    }
+    // No saved pref: OS preference handled by CSS media query
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<!-- ================================================================
+     LootLocker top navigation bar
+     ================================================================ -->
+<nav id="ll-topnav" role="navigation" aria-label="LootLocker navigation">
+  <div id="ll-topnav-inner">
+    <!-- Left: logo + product name + section tabs -->
+    <div id="ll-topnav-left">
+      <a href="index.html" id="ll-topnav-logo-link"
+         aria-label="LootLocker Unreal Server SDK — home">
+        <img src="lootlocker-logo.png" alt="LootLocker" id="ll-topnav-logo-img"/>
+      </a>
+      <span id="ll-topnav-divider" aria-hidden="true"></span>
+      <a href="index.html" id="ll-topnav-product">Unreal Server SDK</a>
+      <span id="ll-topnav-version">v7.2.0</span>
+      <a href="https://github.com/lootlocker/unreal-server-sdk" target="_blank"
+         rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+             fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+        </svg>
+      </a>
+      <div id="ll-topnav-links">
+        <a href="https://ref.lootlocker.com/server" target="_blank"
+           rel="noopener noreferrer" class="ll-topnav-tab">Server API &#8599;</a>
+        <a href="https://console.lootlocker.com" target="_blank"
+           rel="noopener noreferrer" class="ll-topnav-tab">Console &#8599;</a>
+        <a href="https://docs.lootlocker.com/" target="_blank"
+           rel="noopener noreferrer" class="ll-topnav-tab">Docs &#8599;</a>
+      </div>
+    </div>
+    <!-- Right: sign-up CTA + dark mode toggle -->
+    <div id="ll-topnav-right">
+      <a href="https://lootlocker.com/sign-up" target="_blank"
+         rel="noopener noreferrer" class="ll-topnav-signup">Sign Up</a>
+      <button id="ll-dark-toggle" type="button"
+              aria-label="Toggle dark mode" title="Toggle dark/light mode"
+              onclick="llToggleDark()">
+        <!-- Sun icon — shown in dark mode -->
+        <svg id="ll-icon-sun" xmlns="http://www.w3.org/2000/svg"
+             width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon — shown in light mode -->
+        <svg id="ll-icon-moon" xmlns="http://www.w3.org/2000/svg"
+             width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<script type="text/javascript">
+function llToggleDark() {
+  var html = document.documentElement;
+  var isDark = html.classList.contains('dark-mode') ||
+               (!html.classList.contains('light-mode') &&
+                window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (isDark) {
+    html.classList.remove('dark-mode');
+    html.classList.add('light-mode');
+    try { localStorage.setItem('ll-colorscheme', 'light'); } catch (e) {}
+  } else {
+    html.classList.remove('light-mode');
+    html.classList.add('dark-mode');
+    try { localStorage.setItem('ll-colorscheme', 'dark'); } catch (e) {}
+  }
+}
+</script>
+<script type="text/javascript" src="version-picker.js" defer="defer"></script>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">LootLocker Unreal Server SDK<span id="projectnumber">&#160;7.2.0</span>
+   </div>
+   <div id="projectbrief">Server-side backend SDK for Unreal Engine</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('LootLockerServerResponse_8h.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',false,false,'search.php','Search',true);
+});
+</script>
+<div id="main-nav"></div>
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><h1 class="title">LootLockerServerResponse.h File Reference</h1></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;LootLockerServerResponse.generated.h&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include dependency graph for LootLockerServerResponse.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="LootLockerServerResponse_8h__incl.png" border="0" usemap="#aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2LootLockerServerResponse_8h" loading="lazy" alt=""/></div>
+<map name="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2LootLockerServerResponse_8h" id="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2LootLockerServerResponse_8h">
+<area shape="rect" title=" " alt="" coords="17,5,272,67"/>
+<area shape="rect" title=" " alt="" coords="5,115,284,143"/>
+<area shape="poly" title=" " alt="" coords="146,66,147,100,142,98,143,69"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+This graph shows which files directly or indirectly include this file:</div>
+<div class="dyncontent">
+<div class="center"><img src="LootLockerServerResponse_8h__dep__incl.png" border="0" usemap="#aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2LootLockerServerResponse_8hdep" loading="lazy" alt=""/></div>
+<map name="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2LootLockerServerResponse_8hdep" id="aLootLockerServerSDK_2Source_2LootLockerServerSDK_2Public_2LootLockerServerResponse_8hdep">
+<area shape="rect" title=" " alt="" coords="1944,5,2199,67"/>
+<area shape="rect" href="LootLockerServerAssetRequest_8h.html" title=" " alt="" coords="1155,242,1402,320"/>
+<area shape="poly" title=" " alt="" coords="1926,45,1797,56,1657,71,1531,91,1481,103,1444,117,1402,144,1364,176,1332,211,1306,243,1303,239,1328,207,1360,172,1398,139,1441,113,1480,98,1530,86,1657,65,1797,51,1931,44"/>
+<area shape="rect" href="LootLockerServerCharacterProgressionRequest_8h.html" title=" " alt="" coords="1176,495,1423,574"/>
+<area shape="poly" title=" " alt="" coords="1926,40,1740,47,1526,60,1422,70,1328,82,1248,98,1189,117,1091,164,1052,187,1019,212,989,241,963,275,938,318,913,369,904,391,899,410,901,427,912,445,939,471,966,486,993,491,1022,492,1087,486,1124,486,1164,492,1178,498,1173,498,1163,498,1124,492,1087,492,1023,497,993,497,964,491,936,475,908,449,896,429,894,409,899,390,908,367,933,315,958,272,985,237,1015,208,1049,182,1088,159,1187,113,1247,93,1327,77,1422,64,1525,55,1740,42,1931,38"/>
+<area shape="rect" href="LootLockerServerCharacterRequest_8h.html" title=" " alt="" coords="5,368,253,447"/>
+<area shape="poly" title=" " alt="" coords="1926,42,1595,54,1186,70,818,91,686,104,608,118,543,141,478,171,357,239,253,311,176,370,172,366,250,306,354,235,476,166,541,136,607,112,686,99,818,86,1186,64,1595,48,1932,40"/>
+<area shape="rect" href="LootLockerServerDropTableRequest_8h.html" title=" " alt="" coords="277,368,525,447"/>
+<area shape="poly" title=" " alt="" coords="1926,41,1623,52,1254,67,926,89,809,102,741,118,691,141,643,171,598,204,556,239,485,310,433,370,429,366,481,306,553,235,595,200,640,166,688,137,739,112,808,97,926,83,1254,62,1623,47,1931,40"/>
+<area shape="rect" href="LootLockerServerHeroRequest_8h.html" title=" " alt="" coords="549,368,797,447"/>
+<area shape="poly" title=" " alt="" coords="1926,39,1637,46,1290,58,1126,68,985,81,877,97,841,107,817,117,787,142,761,172,739,205,722,240,696,310,681,370,677,366,691,309,717,238,735,203,757,169,783,138,814,113,839,102,876,92,984,75,1126,62,1290,52,1636,40,1931,38"/>
+<area shape="rect" href="LootLockerServerInstanceProgressionRequest_8h.html" title=" " alt="" coords="1448,495,1695,574"/>
+<area shape="poly" title=" " alt="" coords="1926,40,1817,48,1704,61,1653,71,1608,83,1572,99,1547,117,1527,141,1515,165,1508,188,1506,211,1515,262,1538,319,1549,334,1563,342,1578,351,1590,367,1599,400,1600,434,1596,466,1588,496,1584,492,1590,465,1595,433,1594,401,1585,370,1574,355,1560,347,1546,338,1533,322,1510,263,1501,212,1502,187,1510,163,1523,138,1543,113,1569,94,1606,78,1651,66,1703,56,1817,43,1931,39"/>
+<area shape="rect" href="LootLockerServerPlayerInventoryRequest_8h.html" title=" " alt="" coords="923,368,1170,447"/>
+<area shape="poly" title=" " alt="" coords="1926,45,1775,58,1606,73,1451,93,1388,104,1340,118,1279,141,1233,165,1192,197,1144,243,1119,274,1097,307,1064,370,1061,366,1093,304,1115,271,1140,240,1188,193,1230,161,1276,136,1339,112,1387,99,1450,87,1605,67,1775,52,1931,44"/>
+<area shape="rect" href="LootLockerServerPlayerProgressionRequest_8h.html" title=" " alt="" coords="1720,495,1967,574"/>
+<area shape="poly" title=" " alt="" coords="1926,47,1837,58,1745,72,1666,91,1636,103,1615,117,1571,163,1556,187,1547,212,1543,238,1546,264,1555,291,1571,319,1585,333,1599,342,1630,347,1665,350,1684,355,1703,366,1723,385,1734,404,1745,423,1760,445,1805,495,1800,494,1756,449,1740,426,1730,406,1719,389,1699,370,1681,360,1664,355,1629,352,1597,347,1581,338,1567,322,1550,293,1541,265,1538,238,1542,211,1551,185,1566,160,1611,113,1634,99,1665,86,1744,67,1836,53,1931,45"/>
+<area shape="rect" href="LootLockerServerGameProgressionRequest_8h.html" title=" " alt="" coords="904,495,1151,574"/>
+<area shape="poly" title=" " alt="" coords="1926,42,1687,54,1409,69,1167,90,1082,103,1033,117,983,147,941,180,907,217,882,257,867,300,864,346,872,395,894,446,914,472,941,495,936,494,910,475,889,448,867,396,858,347,862,299,877,255,903,214,937,177,980,143,1031,113,1081,98,1167,85,1409,64,1686,49,1931,41"/>
+<area shape="rect" href="LootLockerServerTriggerRequest_8h.html" title=" " alt="" coords="1771,368,2018,447"/>
+<area shape="poly" title=" " alt="" coords="1926,49,1833,71,1784,86,1736,106,1691,131,1650,162,1616,199,1590,243,1581,264,1577,283,1579,300,1589,318,1649,337,1773,373,1767,373,1648,342,1586,322,1574,302,1572,282,1576,263,1585,240,1612,196,1647,158,1688,127,1733,101,1782,81,1832,65,1932,47"/>
+<area shape="rect" href="LootLockerServerAuthRequest_8h.html" title=" " alt="" coords="1600,242,1847,320"/>
+<area shape="poly" title=" " alt="" coords="1926,48,1890,60,1851,73,1814,92,1782,117,1759,145,1744,177,1735,211,1729,243,1725,239,1729,210,1739,175,1755,142,1778,113,1811,88,1848,69,1888,54,1931,47"/>
+<area shape="rect" href="LootLockerServerBalanceRequest_8h.html" title=" " alt="" coords="1872,242,2119,320"/>
+<area shape="poly" title=" " alt="" coords="1926,63,1850,87,1820,101,1802,117,1791,136,1787,154,1791,172,1802,192,1813,204,1831,216,1883,241,1877,241,1829,220,1810,208,1798,195,1786,174,1782,154,1786,134,1798,113,1818,97,1848,82,1931,61"/>
+<area shape="rect" href="LootLockerServerCatalogRequest_8h.html" title=" " alt="" coords="2245,368,2493,447"/>
+<area shape="poly" title=" " alt="" coords="2215,59,2295,82,2326,97,2346,113,2356,134,2355,152,2346,194,2337,242,2333,281,2337,320,2352,369,2348,367,2332,321,2328,281,2332,241,2341,193,2350,151,2350,135,2342,117,2323,101,2293,87,2215,65"/>
+<area shape="rect" href="LootLockerServerConnectedAccountsRequest_8h.html" title=" " alt="" coords="2503,495,2750,574"/>
+<area shape="poly" title=" " alt="" coords="2214,41,2321,59,2377,74,2432,94,2485,120,2533,153,2575,193,2609,240,2623,273,2633,307,2642,377,2642,442,2635,497,2631,493,2636,442,2637,377,2628,308,2618,274,2604,243,2571,196,2530,157,2482,125,2430,99,2375,79,2320,64,2214,47"/>
+<area shape="rect" href="LootLockerServerCurrencyRequest_8h.html" title=" " alt="" coords="1812,115,2059,194"/>
+<area shape="poly" title=" " alt="" coords="2027,76,1982,117,1980,112,2022,79"/>
+<area shape="rect" href="LootLockerServerFriendsRequest_8h.html" title=" " alt="" coords="2669,242,2917,320"/>
+<area shape="poly" title=" " alt="" coords="2215,42,2335,52,2461,66,2573,86,2618,99,2652,113,2690,139,2724,173,2752,208,2774,242,2769,240,2748,211,2720,176,2687,144,2649,117,2616,104,2572,91,2460,72,2335,57,2215,48"/>
+<area shape="rect" href="LootLockerServerItemRequestHandler_8h.html" title=" " alt="" coords="2347,242,2594,320"/>
+<area shape="poly" title=" " alt="" coords="2215,44,2261,53,2306,67,2350,87,2389,113,2417,141,2438,175,2453,209,2463,242,2459,240,2448,211,2433,177,2412,144,2386,117,2347,92,2304,72,2259,59,2215,49"/>
+<area shape="rect" href="LootLockerServerLeaderboardRequest_8h.html" title=" " alt="" coords="2825,368,3073,447"/>
+<area shape="poly" title=" " alt="" coords="2215,36,2326,42,2452,55,2585,78,2714,112,2784,134,2839,154,2863,168,2886,186,2909,209,2931,240,2946,271,2954,305,2956,369,2951,366,2949,306,2941,273,2927,243,2904,213,2883,190,2860,172,2837,159,2782,139,2712,118,2584,83,2451,60,2325,47,2215,41"/>
+<area shape="rect" href="LootLockerServerLeaderboardArchiveRequestHandler_8h.html" title=" " alt="" coords="3144,495,3410,574"/>
+<area shape="poly" title=" " alt="" coords="2215,40,2437,49,2688,64,2904,85,2980,98,3025,113,3044,131,3052,152,3060,173,3076,192,3100,205,3123,210,3168,210,3190,209,3212,212,3233,221,3254,240,3273,269,3287,302,3295,337,3299,372,3297,440,3288,497,3284,493,3292,439,3293,372,3290,338,3282,304,3269,272,3250,243,3230,226,3210,217,3190,214,3168,215,3122,215,3098,209,3073,196,3055,175,3047,154,3040,134,3022,117,2979,103,2904,90,2687,70,2437,54,2216,45"/>
+<area shape="rect" href="LootLockerServerMetadataRequest_8h.html" title=" " alt="" coords="2084,115,2331,194"/>
+<area shape="poly" title=" " alt="" coords="2119,75,2165,115,2160,114,2118,80"/>
+<area shape="rect" href="LootLockerServerNotificationsRequest_8h.html" title=" " alt="" coords="3315,242,3562,320"/>
+<area shape="poly" title=" " alt="" coords="2215,39,2448,49,2715,64,2946,85,3028,98,3076,113,3096,131,3106,152,3115,172,3133,191,3317,246,3312,246,3130,196,3111,175,3101,154,3092,134,3073,117,3026,103,2945,90,2714,69,2448,54,2215,45"/>
+<area shape="rect" href="LootLockerServerOAuthRequest_8h.html" title=" " alt="" coords="3144,115,3391,194"/>
+<area shape="poly" title=" " alt="" coords="2215,37,2398,43,2626,56,2876,78,3125,112,3146,118,3141,118,3125,118,2875,84,2625,61,2397,48,2215,42"/>
+<area shape="rect" href="LootLockerServerPlayerFileRequest_8h.html" title=" " alt="" coords="3416,115,3663,194"/>
+<area shape="poly" title=" " alt="" coords="2214,39,2835,65,3165,86,3300,99,3404,112,3418,117,3413,117,3403,118,3300,104,3164,92,2835,71,2215,45"/>
+<area shape="rect" href="LootLockerServerPlayerRequest_8h.html" title=" " alt="" coords="2992,242,3239,320"/>
+<area shape="poly" title=" " alt="" coords="2214,34,2408,37,2629,48,2735,58,2832,72,2914,90,2974,113,2998,129,3011,148,3022,169,3039,192,3082,242,3077,240,3035,195,3018,171,3007,151,2994,133,2972,117,2912,95,2831,77,2735,63,2628,53,2408,42,2215,39"/>
+<area shape="rect" href="LootLockerServerReferralRequest_8h.html" title=" " alt="" coords="3688,115,3935,194"/>
+<area shape="poly" title=" " alt="" coords="2214,38,2547,46,2968,61,3377,83,3547,96,3676,112,3690,117,3685,117,3675,118,3546,102,3377,88,2967,66,2547,51,2215,43"/>
+<area shape="rect" href="LootLockerServerStorageRequest_8h.html" title=" " alt="" coords="3960,115,4207,194"/>
+<area shape="poly" title=" " alt="" coords="2214,36,2598,43,3098,56,3590,79,3793,94,3948,112,3962,117,3957,117,3947,118,3793,99,3589,84,3098,62,2598,48,2215,42"/>
+<area shape="rect" href="LootLockerServerForCpp_8h.html" title=" " alt="" coords="2064,622,2301,683"/>
+<area shape="poly" title=" " alt="" coords="1264,333,1233,396,1211,425,1184,449,1143,469,1103,474,1065,471,1028,464,992,458,958,458,925,470,894,497,881,516,877,535,881,553,893,572,909,579,941,586,1048,599,1376,621,1755,637,2066,648,2061,648,1754,642,1375,627,1047,605,940,591,907,584,890,576,876,555,872,535,876,514,890,493,923,465,957,453,993,453,1029,459,1066,466,1103,469,1142,464,1181,445,1207,422,1229,393,1259,337"/>
+<area shape="poly" title=" " alt="" coords="1280,333,1286,447,1293,496,1289,493,1281,447,1276,337"/>
+<area shape="poly" title=" " alt="" coords="1137,287,963,296,745,311,505,336,265,371,255,373,252,368,265,366,504,330,744,306,963,291,1142,285"/>
+<area shape="poly" title=" " alt="" coords="1136,293,860,322,698,343,537,371,526,373,524,368,537,366,697,338,859,317,1142,291"/>
+<area shape="poly" title=" " alt="" coords="1137,312,798,383,797,378,1142,310"/>
+<area shape="poly" title=" " alt="" coords="1417,315,1508,343,1540,356,1558,366,1575,397,1582,431,1584,464,1581,496,1577,493,1579,464,1577,431,1570,399,1554,370,1538,360,1506,348,1417,321"/>
+<area shape="poly" title=" " alt="" coords="1195,327,1119,370,1117,365,1190,329"/>
+<area shape="poly" title=" " alt="" coords="1417,309,1504,334,1589,366,1670,415,1788,495,1783,494,1667,420,1586,371,1502,339,1417,314"/>
+<area shape="rect" href="LootLockerServerProgressionGenericTypes_8h.html" title=" " alt="" coords="1296,368,1543,447"/>
+<area shape="poly" title=" " alt="" coords="1334,328,1378,368,1373,367,1333,334"/>
+<area shape="poly" title=" " alt="" coords="1417,308,1773,381,1768,382,1417,313"/>
+<area shape="poly" title=" " alt="" coords="1439,571,1612,599,1782,619,2066,645,2060,645,1782,625,1612,604,1439,577"/>
+<area shape="poly" title=" " alt="" coords="217,452,366,517,452,547,540,571,676,592,855,609,1063,623,1288,632,1728,644,2066,651,2060,651,1728,649,1288,638,1063,628,854,615,675,598,539,576,451,552,364,522,216,457"/>
+<area shape="poly" title=" " alt="" coords="472,453,590,518,658,548,728,571,845,593,1000,611,1181,625,1377,634,1763,645,2066,651,2060,651,1763,651,1376,640,1181,630,1000,616,844,599,727,576,656,553,587,522,471,458"/>
+<area shape="poly" title=" " alt="" coords="705,457,730,489,758,520,791,549,827,571,856,580,899,589,1023,604,1185,616,1370,626,1755,640,2066,649,2061,649,1755,645,1370,632,1184,622,1022,609,898,594,854,586,825,576,788,553,754,524,726,492,704,462"/>
+<area shape="poly" title=" " alt="" coords="1711,571,1900,608,2066,636,2060,635,1899,613,1710,577"/>
+<area shape="poly" title=" " alt="" coords="911,442,876,467,850,497,839,517,834,536,837,554,849,572,866,579,899,587,1010,600,1352,622,1745,637,2066,649,2061,649,1745,643,1351,628,1010,606,898,592,864,584,846,576,832,556,829,536,834,515,845,493,873,463,906,445"/>
+<area shape="poly" title=" " alt="" coords="1972,577,2097,622,2092,621,1971,582"/>
+<area shape="poly" title=" " alt="" coords="1374,457,1338,497,1336,492,1370,460"/>
+<area shape="poly" title=" " alt="" coords="1480,455,1527,495,1522,494,1478,460"/>
+<area shape="poly" title=" " alt="" coords="1558,447,1722,497,1717,497,1558,452"/>
+<area shape="poly" title=" " alt="" coords="1286,452,1150,497,1149,492,1281,453"/>
+<area shape="poly" title=" " alt="" coords="1167,571,1293,591,1420,607,1668,629,1890,641,2066,650,2061,650,1890,647,1668,634,1419,612,1292,596,1167,577"/>
+<area shape="poly" title=" " alt="" coords="1947,456,1982,493,1998,516,2009,535,2020,552,2039,572,2074,598,2114,622,2108,621,2071,602,2035,576,2016,556,2004,537,1994,519,1978,497,1945,461"/>
+<area shape="poly" title=" " alt="" coords="1863,318,2032,366,2045,384,2057,408,2076,467,2093,528,2111,572,2130,597,2151,622,2146,620,2126,601,2107,575,2088,530,2071,469,2052,409,2041,386,2029,371,1862,324"/>
+<area shape="poly" title=" " alt="" coords="2049,330,2077,367,2102,422,2113,469,2122,516,2141,573,2166,622,2161,620,2136,575,2116,517,2107,470,2097,424,2072,370,2047,335"/>
+<area shape="poly" title=" " alt="" coords="2333,458,2207,623,2204,619,2328,460"/>
+<area shape="poly" title=" " alt="" coords="2490,572,2484,576,2301,624,2300,618,2483,571,2485,573"/>
+<area shape="poly" title=" " alt="" coords="2063,197,2107,219,2134,240,2143,262,2151,301,2165,409,2182,623,2178,620,2160,410,2145,302,2137,264,2130,243,2104,223,2062,203"/>
+<area shape="poly" title=" " alt="" coords="1962,206,1979,242,1975,240,1960,210"/>
+<area shape="poly" title=" " alt="" coords="2807,333,2814,391,2813,456,2808,489,2799,520,2784,549,2764,576,2732,598,2686,615,2629,629,2565,639,2428,651,2301,655,2301,649,2428,645,2565,633,2628,623,2685,610,2730,593,2761,572,2780,547,2794,518,2803,487,2808,455,2809,391,2803,337"/>
+<area shape="poly" title=" " alt="" coords="2500,332,2511,361,2517,390,2517,420,2507,448,2486,480,2461,509,2402,558,2338,596,2276,624,2275,618,2335,591,2399,553,2458,505,2482,477,2503,446,2511,419,2512,391,2506,362,2498,337"/>
+<area shape="poly" title=" " alt="" coords="2432,331,2402,370,2399,365,2427,334"/>
+<area shape="poly" title=" " alt="" coords="2609,316,2827,374,2822,374,2609,321"/>
+<area shape="poly" title=" " alt="" coords="2921,459,2873,523,2842,553,2808,576,2768,592,2714,606,2581,627,2435,641,2302,649,2301,644,2434,635,2580,621,2713,600,2766,587,2805,571,2839,548,2869,520,2917,462"/>
+<area shape="poly" title=" " alt="" coords="3131,573,3125,576,2898,607,2671,629,2465,643,2301,650,2301,645,2464,637,2670,624,2897,602,3125,571,3126,573"/>
+<area shape="poly" title=" " alt="" coords="2066,195,1934,217,1828,226,1722,233,1588,244,1403,266,1402,261,1587,239,1721,227,1827,221,1933,212,2071,194"/>
+<area shape="poly" title=" " alt="" coords="2207,207,2186,623,2182,620,2203,211"/>
+<area shape="poly" title=" " alt="" coords="2231,206,2259,262,2293,319,2332,369,2327,367,2288,322,2254,265,2228,210"/>
+<area shape="poly" title=" " alt="" coords="2303,198,2391,241,2386,241,2303,203"/>
+<area shape="poly" title=" " alt="" coords="3456,333,3467,391,3470,456,3466,489,3458,520,3444,550,3424,576,3407,583,3376,590,3274,603,2961,625,2599,641,2301,651,2301,645,2599,636,2961,620,3273,598,3375,585,3406,578,3421,572,3440,547,3453,519,3461,488,3464,456,3462,392,3452,337"/>
+<area shape="poly" title=" " alt="" coords="3407,192,3576,240,3599,281,3607,326,3604,372,3590,419,3567,464,3537,506,3502,544,3462,576,3437,588,3397,598,3283,616,3132,629,2958,639,2596,650,2302,654,2302,648,2596,645,2958,633,3132,624,3282,610,3396,593,3435,583,3460,571,3498,540,3533,503,3563,461,3585,417,3598,371,3602,326,3594,283,3573,244,3406,197"/>
+<area shape="poly" title=" " alt="" coords="3590,204,3610,241,3626,294,3636,343,3640,390,3635,434,3622,475,3599,512,3565,546,3521,576,3493,587,3450,596,3329,613,3170,626,2987,636,2607,648,2301,653,2301,648,2607,643,2987,630,3169,620,3328,607,3449,591,3491,582,3518,571,3562,542,3594,509,3617,473,3630,433,3634,390,3631,344,3621,295,3605,243,3587,208"/>
+<area shape="poly" title=" " alt="" coords="3119,334,3111,393,3102,422,3087,448,3064,479,3041,502,3018,520,2994,534,2939,554,2870,576,2823,589,2761,600,2610,620,2302,646,2301,641,2610,614,2760,595,2822,583,2868,571,2937,549,2991,529,3015,516,3037,498,3060,475,3083,446,3097,420,3106,392,3115,338"/>
+<area shape="poly" title=" " alt="" coords="3054,329,3002,370,3000,365,3049,331"/>
+<area shape="poly" title=" " alt="" coords="3802,207,3777,294,3758,344,3735,396,3706,447,3671,496,3631,540,3584,576,3555,588,3510,599,3382,617,3214,630,3021,640,2621,651,2301,654,2301,648,2621,645,3021,635,3214,625,3382,611,3509,594,3553,583,3581,571,3627,536,3667,493,3701,444,3730,393,3754,342,3772,292,3798,210"/>
+<area shape="poly" title=" " alt="" coords="4051,205,3986,294,3892,397,3837,449,3776,498,3712,541,3643,576,3611,586,3564,594,3428,610,3251,622,3049,632,2632,646,2301,652,2301,647,2631,640,3048,627,3250,617,3427,604,3563,589,3610,580,3641,571,3709,537,3773,494,3833,445,3889,393,3982,290,4047,208"/>
+</map>
+</div>
+</div>
+<p><a href="LootLockerServerResponse_8h_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:FLootLockerServerEmptyRequest" id="r_FLootLockerServerEmptyRequest"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerEmptyRequest.html">FLootLockerServerEmptyRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An empty type to use as empty request bodies.  <a href="structFLootLockerServerEmptyRequest.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FLootLockerServerErrorData" id="r_FLootLockerServerErrorData"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerErrorData.html">FLootLockerServerErrorData</a></td></tr>
+<tr class="memitem:FLootLockerServerRequestContext" id="r_FLootLockerServerRequestContext"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerRequestContext.html">FLootLockerServerRequestContext</a></td></tr>
+<tr class="memitem:FLootLockerServerResponse" id="r_FLootLockerServerResponse"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerResponse.html">FLootLockerServerResponse</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The base response for all LootLocker Server responses.  <a href="structFLootLockerServerResponse.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FLootLockerServerKeyBasedPagination" id="r_FLootLockerServerKeyBasedPagination"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerKeyBasedPagination.html">FLootLockerServerKeyBasedPagination</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pagination data for key based pagination This is used for methods that have a "count" and an "after" parameter.  <a href="structFLootLockerServerKeyBasedPagination.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FLootLockerServerIndexBasedPagination" id="r_FLootLockerServerIndexBasedPagination"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerIndexBasedPagination.html">FLootLockerServerIndexBasedPagination</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pagination data for index based pagination This is used for methods that have a "count" and an "after" parameter.  <a href="structFLootLockerServerIndexBasedPagination.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FLootLockerServerExtendedPaginationError" id="r_FLootLockerServerExtendedPaginationError"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerExtendedPaginationError.html">FLootLockerServerExtendedPaginationError</a></td></tr>
+<tr class="memitem:FLootLockerServerExtendedIndexBasedPagination" id="r_FLootLockerServerExtendedIndexBasedPagination"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerServerExtendedIndexBasedPagination.html">FLootLockerServerExtendedIndexBasedPagination</a></td></tr>
+<tr class="memitem:LootLockerServerStaticRequestErrorStatusCodes" id="r_LootLockerServerStaticRequestErrorStatusCodes"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLootLockerServerStaticRequestErrorStatusCodes.html">LootLockerServerStaticRequestErrorStatusCodes</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Static defines of the different predefined error status codes that can occur in responses.  <a href="structLootLockerServerStaticRequestErrorStatusCodes.html#details">More...</a><br /></td></tr>
+<tr class="memitem:LootLockerServerResponseFactory" id="r_LootLockerServerResponseFactory"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLootLockerServerResponseFactory.html">LootLockerServerResponseFactory</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ae7ad640fbc581c0acfc459cddf17745f" id="r_ae7ad640fbc581c0acfc459cddf17745f"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7ad640fbc581c0acfc459cddf17745f">FLootLockerServerResponseCallback</a>) (<a class="el" href="structFLootLockerServerResponse.html">FLootLockerServerResponse</a>)</td></tr>
+</table>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="ae7ad640fbc581c0acfc459cddf17745f" name="ae7ad640fbc581c0acfc459cddf17745f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7ad640fbc581c0acfc459cddf17745f">&#9670;&#160;</a></span>FLootLockerServerResponseCallback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* FLootLockerServerResponseCallback) (<a class="el" href="structFLootLockerServerResponse.html">FLootLockerServerResponse</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.15.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_9f77ca9030fc530377179ef1ae010e8e.html">LootLockerServerSDK</a></li><li class="navelem"><a href="dir_6c67ecf51f1dd82eba34c6913e42f1aa.html">Source</a></li><li class="navelem"><a href="dir_19732b1a8e4198efc19367964d57ba95.html">LootLockerServerSDK</a></li><li class="navelem"><a href="dir_54f4648b1d151bbc23437e0756736e1c.html">Public</a></li><li class="navelem"><a href="LootLockerServerResponse_8h.html">LootLockerServerResponse.h</a></li>
+    <li class="footer">
+      Generated by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.15.0
+      &nbsp;&mdash;&nbsp;
+      <a href="https://lootlocker.com" target="_blank" rel="noopener noreferrer">LootLocker</a>
+    </li>
+  </ul>
+</div>
+<script src="nav-customization.js" type="text/javascript"></script>
+</body>
+</html>
